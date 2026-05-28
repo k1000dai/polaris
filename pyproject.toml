@@ -26,9 +26,10 @@ polaris = "polaris.cli:main"
 [tool.uv]
 override-dependencies = [
     "pywin32==306; sys_platform == 'win32'",
-    "torch>=2.9.0", # Change here for different CUDA version
-    "torchvision>=0.24.0", # Change here for different CUDA version
+    "torch==2.4.1", # Change here for different CUDA version
+    "torchvision==0.19.1", # Change here for different CUDA version
 ]
+extra-build-dependencies = { flatdict = ["setuptools<81"] }
 
 [build-system]
 requires = ["hatchling"]
@@ -55,7 +56,7 @@ explicit = true
 
 [[tool.uv.index]]
 name = "torch"
-url = "https://download.pytorch.org/whl/cu130" # Change here for different CUDA version
+url = "https://download.pytorch.org/whl/cu121" # Change here for different CUDA version
 explicit = true
 
 
